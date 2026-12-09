@@ -1,6 +1,5 @@
 import hashlib
 import hmac
-import json
 import os
 
 os.environ["AGENT_LLM"] = "mock"
@@ -9,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from app.llm import LLMClient, MockProvider
 from app.main import app, _verify_signature
-from app.reviewer import review_diff, format_summary_comment, extract_json
+from app.reviewer import review_diff, format_summary_comment
 
 SAMPLE_DIFF = """--- a/app.py
 +++ b/app.py
